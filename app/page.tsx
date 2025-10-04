@@ -1,0 +1,408 @@
+import type React from "react"
+import Image from "next/image"
+import { NavBar } from "@/components/ui/navbar"
+import { OrthoButton } from "@/components/ui/ortho-button"
+import {
+  OrthoCard,
+  OrthoCardContent,
+  OrthoCardDescription,
+  OrthoCardHeader,
+  OrthoCardTitle,
+} from "@/components/ui/ortho-card"
+import { OrthoAlert } from "@/components/ui/ortho-alert"
+import { HealingArc } from "@/components/ui/healing-arc"
+import { Badge } from "@/components/ui/badge"
+import {
+  Phone,
+  MapPin,
+  Clock,
+  Star,
+  Award,
+  Users,
+  Heart,
+  Shield,
+  Stethoscope,
+  Activity,
+  Calendar,
+  ArrowRight,
+  CheckCircle,
+} from "lucide-react"
+import Link from "next/link"
+import { DoctorContactForm } from "@/components/DoctorContactForm"
+
+const HomePage = () => {
+  const doctors = [
+    {
+      id: "dr-martinez",
+      name: "Dr. Maria Martinez, MD",
+      title: "Chief of Orthopedic Surgery",
+      specialty: "Sports Medicine & Arthroscopy",
+      image: "/professional-female-orthopedic-surgeon.jpg",
+    },
+  ]
+  return (
+    <div className="min-h-screen">
+
+      {/* Hero Section */}
+      <section className="w-full h-full  flex flex-col relative overflow-hidden [mask-composite:intersect] [mask-image:linear-gradient(to_top,transparent,black_6rem)]">
+        <NavBar />
+
+        <div className="sm:py-26 py-10">
+          <div
+            style={{
+              filter: 'blur(30px)'
+            }}
+            className="w-full h-[120px] absolute top-0 z-[1]"
+          />
+          <Image
+            src={'/herosectionimg.jpg'}
+            priority={true}
+            fetchPriority="high"
+            layout='fill'
+            className="h-full absolute top-0 object-cover object-center md:object-center w-full"
+            alt="Advanced Orthopedic Care"
+          />
+          <div
+            className="lg:w-[100%] z-[1] h-full absolute left-0 top-0 md:w-[100%] w-full"
+            style={{
+              background: 'linear-gradient(180deg, rgba(10, 80, 236, 0.20) 0%, rgba(255, 255, 255, 0.20) 100%)',
+            }}
+          />
+          <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-[60px] z-10 relative">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div className="space-y-8">
+                <div className="space-y-4">
+                  <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20">
+                    <Award className="w-3 h-3 mr-1" />
+                    Central Florida's Leading Orthopedic Practice
+                  </Badge>
+                  <h1 className="text-4xl lg:text-6xl font-bold text-gray-900 leading-tight text-balance">
+                    Advanced Orthopedic Care for Your <span className="text-primary">Active Life</span>
+                  </h1>
+                  <p className="text-xl text-gray-600 leading-relaxed text-pretty">
+                    Experience world-class orthopedic treatment with our team of board-certified specialists. From sports
+                    injuries to joint replacement, we're here to get you back to what you love.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4 ">
+                  <OrthoButton size="lg" className="">
+                    <Calendar className="w-4 h-4 mr-2" />
+                    Schedule Consultation
+                  </OrthoButton>
+                  <OrthoButton variant="outline" size="lg">
+                    <Phone className="w-4 h-4 mr-2" />
+                    Call (561) 223-9959
+                  </OrthoButton>
+                </div>
+
+                <div className="flex items-center gap-8 pt-4">
+                  <div className="flex items-center gap-2">
+                    <div className="flex -space-x-2">
+                      {[1, 2, 3, 4].map((i) => (
+                        <div
+                          key={i}
+                          className="w-8 h-8 rounded-full bg-primary/10 border-2 border-white flex items-center justify-center"
+                        >
+                          <Heart className="w-4 h-4 text-primary" />
+                        </div>
+                      ))}
+                    </div>
+                    <span className="text-sm text-gray-600">10,000+ patients treated</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    {[1, 2, 3, 4, 5].map((i) => (
+                      <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                    ))}
+                    <span className="text-sm text-gray-600 ml-2">4.9/5 rating</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="relative">
+                <div className="relative z-10">
+                  <DoctorContactForm backgroundcolor="white" />
+                </div>
+                {/* <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/20 rounded-full opacity-20 animate-pulse"></div>
+                <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-primary/20 rounded-full opacity-20 animate-pulse delay-1000"></div> */}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Emergency Alert */}
+      {/* <section className="py-4 bg-medical-blue-600">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <OrthoAlert variant="info" className="border-medical-blue-400 bg-medical-blue-500 text-white">
+            <strong>24/7 Emergency Care:</strong> For urgent orthopedic injuries, call our emergency line at (555)
+            911-BONE or visit our ER partners.
+          </OrthoAlert>
+        </div>
+      </section> */}
+
+      {/* Services Overview */}
+      <section className="py-20 bg-pure-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center space-y-4 mb-16">
+            <h2 className="text-3xl lg:text-4xl font-serif font-bold text-trust-navy-900">
+              Comprehensive Orthopedic Services
+            </h2>
+            <p className="text-lg text-warm-gray-600 max-w-3xl mx-auto text-pretty">
+              From diagnosis to recovery, our specialized treatments cover the full spectrum of musculoskeletal care.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                icon: Activity,
+                title: "Sports Medicine",
+                description: "Advanced treatment for athletic injuries and performance optimization.",
+                features: ["ACL Reconstruction", "Rotator Cuff Repair", "Concussion Management"],
+              },
+              {
+                icon: Shield,
+                title: "Joint Replacement",
+                description: "State-of-the-art hip, knee, and shoulder replacement procedures.",
+                features: ["Minimally Invasive Surgery", "Rapid Recovery Protocols", "Custom Implants"],
+              },
+              {
+                icon: Stethoscope,
+                title: "Spine Care",
+                description: "Comprehensive spine treatment from conservative care to surgery.",
+                features: ["Disc Replacement", "Spinal Fusion", "Pain Management"],
+              },
+              {
+                icon: Heart,
+                title: "Trauma Care",
+                description: "Expert treatment for fractures and orthopedic emergencies.",
+                features: ["24/7 Emergency Care", "Complex Fracture Repair", "Polytrauma Management"],
+              },
+              {
+                icon: Users,
+                title: "Pediatric Orthopedics",
+                description: "Specialized care for growing bones and developing bodies.",
+                features: ["Growth Plate Injuries", "Scoliosis Treatment", "Congenital Conditions"],
+              },
+              {
+                icon: Award,
+                title: "Hand & Wrist",
+                description: "Microsurgical expertise for complex hand and wrist conditions.",
+                features: ["Carpal Tunnel Surgery", "Tendon Repair", "Nerve Reconstruction"],
+              },
+            ].map((service, index) => (
+              <OrthoCard key={index} className="group hover:shadow-xl transition-all duration-300">
+                <OrthoCardHeader>
+                  <div className="w-12 h-12 bg-medical-blue-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-medical-blue-200 transition-colors">
+                    <service.icon className="w-6 h-6 text-medical-blue-600" />
+                  </div>
+                  <OrthoCardTitle>{service.title}</OrthoCardTitle>
+                  <OrthoCardDescription>{service.description}</OrthoCardDescription>
+                </OrthoCardHeader>
+                <OrthoCardContent>
+                  <ul className="space-y-2">
+                    {service.features.map((feature, idx) => (
+                      <li key={idx} className="flex items-center text-sm text-warm-gray-600">
+                        <CheckCircle className="w-4 h-4 text-healing-green-500 mr-2 flex-shrink-0" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href="/services"
+                    className="inline-flex items-center text-medical-blue-600 hover:text-medical-blue-700 text-sm font-medium mt-4 group"
+                  >
+                    Learn More
+                    <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </OrthoCardContent>
+              </OrthoCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
+      <section className="py-20 bg-warm-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="space-y-8">
+              <div className="space-y-4">
+                <h2 className="text-3xl lg:text-4xl font-serif font-bold text-trust-navy-900">
+                  Why Patients Choose Mountain Spine & Orthopedics
+                </h2>
+                <p className="text-lg text-warm-gray-700 leading-relaxed">
+                  Our commitment to excellence, innovation, and patient-centered care sets us apart as Central Florida's
+                  premier orthopedic practice.
+                </p>
+              </div>
+
+              <div className="space-y-6">
+                {[
+                  {
+                    title: "Board-Certified Specialists",
+                    description:
+                      "Our team includes fellowship-trained surgeons with expertise in every orthopedic subspecialty.",
+                  },
+                  {
+                    title: "Advanced Technology",
+                    description:
+                      "State-of-the-art imaging, robotic surgery, and minimally invasive techniques for better outcomes.",
+                  },
+                  {
+                    title: "Personalized Treatment Plans",
+                    description:
+                      "Every patient receives a customized care plan tailored to their specific needs and goals.",
+                  },
+                  {
+                    title: "Comprehensive Rehabilitation",
+                    description: "In-house physical therapy and sports performance programs for complete recovery.",
+                  },
+                ].map((item, index) => (
+                  <div key={index} className="flex gap-4 items-center justify-center">
+                    <div className="flex-shrink-0">
+                      <Image src="/bluemountainspinelogo2.png" alt="Check Circle" width={40} height={40} />
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="font-semibold text-trust-navy-900">{item.title}</h3>
+                      <p className="text-warm-gray-600 text-sm leading-relaxed">{item.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-6">
+              <div className="space-y-6">
+                <div className="bg-pure-white p-6 rounded-xl shadow-md text-center">
+                  <div className="text-3xl font-bold text-medical-blue-600 mb-2">25+</div>
+                  <div className="text-sm text-warm-gray-600">Years of Excellence</div>
+                </div>
+                <div className="bg-pure-white p-6 rounded-xl shadow-md text-center">
+                  <div className="text-3xl font-bold text-healing-green-600 mb-2">98%</div>
+                  <div className="text-sm text-warm-gray-600">Patient Satisfaction</div>
+                </div>
+              </div>
+              <div className="space-y-6 pt-8">
+                <div className="bg-pure-white p-6 rounded-xl shadow-md text-center">
+                  <div className="text-3xl font-bold text-medical-blue-600 mb-2">15</div>
+                  <div className="text-sm text-warm-gray-600">Specialist Doctors</div>
+                </div>
+                <div className="bg-pure-white p-6 rounded-xl shadow-md text-center">
+                  <div className="text-3xl font-bold text-healing-green-600 mb-2">9</div>
+                  <div className="text-sm text-warm-gray-600">Convenient Locations</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Locations */}
+      <section className="py-20 bg-pure-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center space-y-4 mb-16">
+            <h2 className="text-3xl lg:text-4xl font-serif font-bold text-trust-navy-900">
+              Convenient Locations Throughout Central Florida
+            </h2>
+            <p className="text-lg text-warm-gray-600 max-w-3xl mx-auto">
+              Find expert orthopedic care close to home with our network of modern facilities.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                name: "Miami Beach",
+                address: "1234 Ocean Drive, Miami Beach, FL 33139",
+                phone: "(561) 223-9959",
+                hours: "Mon-Fri: 8AM-6PM",
+              },
+              {
+                name: "Fort Lauderdale",
+                address: "5678 Las Olas Blvd, Fort Lauderdale, FL 33301",
+                phone: "(555) 234-5678",
+                hours: "Mon-Fri: 7AM-7PM",
+              },
+              {
+                name: "West Palm Beach",
+                address: "9012 Clematis Street, West Palm Beach, FL 33401",
+                phone: "(555) 345-6789",
+                hours: "Mon-Fri: 8AM-5PM",
+              },
+            ].map((location, index) => (
+              <OrthoCard key={index} className="hover:shadow-lg transition-shadow">
+                <OrthoCardHeader>
+                  <OrthoCardTitle className="flex items-center gap-2">
+                    <MapPin className="w-5 h-5 text-medical-blue-600" />
+                    {location.name}
+                  </OrthoCardTitle>
+                </OrthoCardHeader>
+                <OrthoCardContent className="space-y-3">
+                  <p className="text-sm text-warm-gray-600">{location.address}</p>
+                  <div className="flex items-center gap-2 text-sm text-warm-gray-600">
+                    <Phone className="w-4 h-4" />
+                    {location.phone}
+                  </div>
+                  <div className="flex items-center gap-2 text-sm text-warm-gray-600">
+                    <Clock className="w-4 h-4" />
+                    {location.hours}
+                  </div>
+                  <OrthoButton variant="outline" size="sm" className="w-full mt-4">
+                    Get Directions
+                  </OrthoButton>
+                </OrthoCardContent>
+              </OrthoCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-medical-blue-600 to-medical-blue-700">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="space-y-8">
+            <div className="space-y-4">
+              <h2 className="text-3xl lg:text-4xl font-serif font-bold text-white text-balance">
+                Ready to Start Your Recovery Journey?
+              </h2>
+              <p className="text-lg text-medical-blue-100 leading-relaxed text-pretty">
+                Don't let pain hold you back. Schedule your consultation today and take the first step toward getting
+                back to your active lifestyle.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <OrthoButton
+                size="lg"
+                variant="secondary"
+                className="bg-white text-medical-blue-600 hover:bg-warm-gray-50"
+              >
+                <Calendar className="w-5 h-5 mr-2" />
+                Book Your Appointment
+              </OrthoButton>
+              <OrthoButton
+                size="lg"
+                variant="outline"
+                className="hover:text-medical-blue-600"
+              >
+                <Phone className="w-5 h-5 mr-2" />
+                Call (561) 223-9959
+              </OrthoButton>
+            </div>
+
+            <p className="text-sm text-medical-blue-200">
+              Most insurance plans accepted • Same-day appointments available • Telehealth consultations offered
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+
+    </div>
+  )
+}
+
+export default HomePage
