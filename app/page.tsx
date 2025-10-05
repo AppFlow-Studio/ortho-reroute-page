@@ -85,7 +85,7 @@ const HomePage = () => {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 ">
+                <div className="grid sm:grid-cols-2 grid-cols-1 gap-4 ">
                   <Link href="https://www.mountainspineorthopedics.com">
                     <OrthoButton size="lg" className="w-full">
                       <Calendar className="w-4 h-4 mr-2" />

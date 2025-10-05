@@ -1601,9 +1601,6 @@
   .bg-foreground {
     background-color: var(--foreground);
   }
-  .bg-gray-50 {
-    background-color: var(--color-gray-50);
-  }
   .bg-gray-200 {
     background-color: var(--color-gray-200);
   }
@@ -4253,6 +4250,11 @@
       max-width: var(--container-sm);
     }
   }
+  .sm\:grid-cols-2 {
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
   .sm\:flex-col {
     @media (width >= 40rem) {
       flex-direction: column;
@@ -4583,11 +4585,6 @@
   .lg\:py-22 {
     @media (width >= 64rem) {
       padding-block: calc(var(--spacing) * 22);
-    }
-  }
-  .lg\:py-32 {
-    @media (width >= 64rem) {
-      padding-block: calc(var(--spacing) * 32);
     }
   }
   .lg\:text-4xl {
