@@ -15,10 +15,10 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/services", description: "Our medical specialties" },
-  { label: "Doctors", href: "/doctors", description: "Meet our specialists" },
-  { label: "Locations", href: "/locations", description: "Find us near you" },
-  { label: "Insurance", href: "/insurance", description: "Coverage information" },
+  { label: "Services", href: "http://mountainspineorthopedics.com/treatments", description: "Our medical specialties" },
+  { label: "Doctors", href: "https://mountainspineorthopedics.com/about/meetourdoctors", description: "Meet our specialists" },
+  { label: "Locations", href: "http://mountainspineorthopedics.com/locations", description: "Find us near you" },
+  { label: "Insurance", href: "https://mountainspineorthopedics.com/insurance-policy", description: "Coverage information" },
 ]
 
 export const NavBar: React.FC = () => {

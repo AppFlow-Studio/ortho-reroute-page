@@ -29,7 +29,8 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { DoctorContactForm } from "@/components/DoctorContactForm"
-
+import { locations } from "@/app/locations/page"
+import Testimonials from "@/components/Testimonials"
 const HomePage = () => {
   const doctors = [
     {
@@ -44,7 +45,7 @@ const HomePage = () => {
     <div className="min-h-screen">
 
       {/* Hero Section */}
-      <section className="w-full h-full  flex flex-col relative overflow-hidden [mask-composite:intersect] [mask-image:linear-gradient(to_top,transparent,black_6rem)]">
+      <section className="w-full h-full  flex flex-col relative overflow-hidden [mask-composite:intersect] [mask-image:linear-gradient(to_top,transparent,black_6rem)]">
         <NavBar />
 
         <div className="sm:py-26 py-10">
@@ -74,26 +75,29 @@ const HomePage = () => {
                 <div className="space-y-4">
                   <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20">
                     <Award className="w-3 h-3 mr-1" />
-                    Central Florida's Leading Orthopedic Practice
+                    Orthopedic Care Across Florida
                   </Badge>
                   <h1 className="text-4xl lg:text-6xl font-bold text-gray-900 leading-tight text-balance">
                     Advanced Orthopedic Care for Your <span className="text-primary">Active Life</span>
                   </h1>
                   <p className="text-xl text-gray-600 leading-relaxed text-pretty">
-                    Experience world-class orthopedic treatment with our team of board-certified specialists. From sports
-                    injuries to joint replacement, we're here to get you back to what you love.
+                    Orthopedic evaluation and treatment by board-certified specialists. From sports injuries to joint replacement, we help you return to the activities you enjoy.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 ">
-                  <OrthoButton size="lg" className="">
-                    <Calendar className="w-4 h-4 mr-2" />
-                    Schedule Consultation
-                  </OrthoButton>
-                  <OrthoButton variant="outline" size="lg">
-                    <Phone className="w-4 h-4 mr-2" />
-                    Call (561) 223-9959
-                  </OrthoButton>
+                  <Link href="https://www.mountainspineorthopedics.com">
+                    <OrthoButton size="lg" className="w-full">
+                      <Calendar className="w-4 h-4 mr-2" />
+                      Schedule Consultation
+                    </OrthoButton>
+                  </Link>
+                  <Link href="tel:5612239959">
+                    <OrthoButton variant="outline" size="lg" className="w-full">
+                      <Phone className="w-4 h-4 mr-2" />
+                      Call (561) 223-9959
+                    </OrthoButton>
+                  </Link>
                 </div>
 
                 <div className="flex items-center gap-8 pt-4">
@@ -108,7 +112,7 @@ const HomePage = () => {
                         </div>
                       ))}
                     </div>
-                    <span className="text-sm text-gray-600">10,000+ patients treated</span>
+                    <span className="text-sm text-gray-600">Trusted by patients across Florida</span>
                   </div>
                   <div className="flex items-center gap-1">
                     {[1, 2, 3, 4, 5].map((i) => (
@@ -120,11 +124,11 @@ const HomePage = () => {
               </div>
 
               <div className="relative">
-                <div className="relative z-10">
+                <Link href="https://www.mountainspineorthopedics.com" className="relative z-10">
                   <DoctorContactForm backgroundcolor="white" />
-                </div>
+                </Link>
                 {/* <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/20 rounded-full opacity-20 animate-pulse"></div>
-                <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-primary/20 rounded-full opacity-20 animate-pulse delay-1000"></div> */}
+                <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-primary/20 rounded-full opacity-20 animate-pulse delay-1000"></div> */}
               </div>
             </div>
           </div>
@@ -133,13 +137,17 @@ const HomePage = () => {
 
       {/* Emergency Alert */}
       {/* <section className="py-4 bg-medical-blue-600">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <OrthoAlert variant="info" className="border-medical-blue-400 bg-medical-blue-500 text-white">
-            <strong>24/7 Emergency Care:</strong> For urgent orthopedic injuries, call our emergency line at (555)
-            911-BONE or visit our ER partners.
-          </OrthoAlert>
-        </div>
-      </section> */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <OrthoAlert variant="info" className="border-medical-blue-400 bg-medical-blue-500 text-white">
+            <strong>24/7 Emergency Care:</strong> For urgent orthopedic injuries, call our emergency line at (555)
+            911-BONE or visit our ER partners.
+          </OrthoAlert>
+        </div>
+      </section> */}
+
+
+      {/* Testimonials */}
+      <Testimonials />
 
       {/* Services Overview */}
       <section className="py-20 bg-pure-white">
@@ -164,20 +172,20 @@ const HomePage = () => {
               {
                 icon: Shield,
                 title: "Joint Replacement",
-                description: "State-of-the-art hip, knee, and shoulder replacement procedures.",
-                features: ["Minimally Invasive Surgery", "Rapid Recovery Protocols", "Custom Implants"],
+                description: "Hip, knee, and shoulder replacement options.",
+                features: ["Minimally invasive approaches when appropriate", "Recovery pathways designed to support faster return to activity", "Custom Implants"],
               },
               {
                 icon: Stethoscope,
                 title: "Spine Care",
                 description: "Comprehensive spine treatment from conservative care to surgery.",
-                features: ["Disc Replacement", "Spinal Fusion", "Pain Management"],
+                features: ["Disc Replacement", "Spinal Fusion", "Non-surgical and surgical options for spine-related pain"],
               },
               {
                 icon: Heart,
                 title: "Trauma Care",
                 description: "Expert treatment for fractures and orthopedic emergencies.",
-                features: ["24/7 Emergency Care", "Complex Fracture Repair", "Polytrauma Management"],
+                features: ["Urgent orthopedic injuries", "Complex Fracture Repair", "Polytrauma Management"],
               },
               {
                 icon: Users,
@@ -192,36 +200,39 @@ const HomePage = () => {
                 features: ["Carpal Tunnel Surgery", "Tendon Repair", "Nerve Reconstruction"],
               },
             ].map((service, index) => (
-              <OrthoCard key={index} className="group hover:shadow-xl transition-all duration-300">
-                <OrthoCardHeader>
-                  <div className="w-12 h-12 bg-medical-blue-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-medical-blue-200 transition-colors">
-                    <service.icon className="w-6 h-6 text-medical-blue-600" />
-                  </div>
-                  <OrthoCardTitle>{service.title}</OrthoCardTitle>
-                  <OrthoCardDescription>{service.description}</OrthoCardDescription>
-                </OrthoCardHeader>
-                <OrthoCardContent>
-                  <ul className="space-y-2">
-                    {service.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center text-sm text-warm-gray-600">
-                        <CheckCircle className="w-4 h-4 text-healing-green-500 mr-2 flex-shrink-0" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href="/services"
-                    className="inline-flex items-center text-medical-blue-600 hover:text-medical-blue-700 text-sm font-medium mt-4 group"
-                  >
-                    Learn More
-                    <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </OrthoCardContent>
-              </OrthoCard>
+              <Link href="https://mountainspineorthopedics.com/area-of-specialty" key={index}>
+                <OrthoCard className="group hover:shadow-xl transition-all duration-300">
+                  <OrthoCardHeader>
+                    <div className="w-12 h-12 bg-medical-blue-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-medical-blue-200 transition-colors">
+                      <service.icon className="w-6 h-6 text-medical-blue-600" />
+                    </div>
+                    <OrthoCardTitle>{service.title}</OrthoCardTitle>
+                    <OrthoCardDescription>{service.description}</OrthoCardDescription>
+                  </OrthoCardHeader>
+                  <OrthoCardContent>
+                    <ul className="space-y-2">
+                      {service.features.map((feature, idx) => (
+                        <li key={idx} className="flex items-center text-sm text-warm-gray-600">
+                          <CheckCircle className="w-4 h-4 text-healing-green-500 mr-2 flex-shrink-0" />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                    <div
+                      // href="https://www.mountainspineorthopedics.com/conditions"
+                      className="inline-flex items-center text-medical-blue-600 hover:text-medical-blue-700 text-sm font-medium mt-4 group"
+                    >
+                      Learn More
+                      <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </OrthoCardContent>
+                </OrthoCard>
+              </Link>
             ))}
           </div>
         </div>
       </section>
+
 
       {/* Why Choose Us */}
       <section className="py-20 bg-warm-gray-50">
@@ -233,8 +244,7 @@ const HomePage = () => {
                   Why Patients Choose Mountain Spine & Orthopedics
                 </h2>
                 <p className="text-lg text-warm-gray-700 leading-relaxed">
-                  Our commitment to excellence, innovation, and patient-centered care sets us apart as Central Florida's
-                  premier orthopedic practice.
+                  Our commitment to excellence, innovation, and patient-centered care provides high-quality orthopedic care for patients across Florida.
                 </p>
               </div>
 
@@ -248,7 +258,7 @@ const HomePage = () => {
                   {
                     title: "Advanced Technology",
                     description:
-                      "State-of-the-art imaging, robotic surgery, and minimally invasive techniques for better outcomes.",
+                      "Imaging and surgical technologies appropriate to your condition",
                   },
                   {
                     title: "Personalized Treatment Plans",
@@ -277,17 +287,17 @@ const HomePage = () => {
               <div className="space-y-6">
                 <div className="bg-pure-white p-6 rounded-xl shadow-md text-center">
                   <div className="text-3xl font-bold text-medical-blue-600 mb-2">25+</div>
-                  <div className="text-sm text-warm-gray-600">Years of Excellence</div>
+                  <div className="text-sm text-warm-gray-600">years serving Florida</div>
                 </div>
                 <div className="bg-pure-white p-6 rounded-xl shadow-md text-center">
-                  <div className="text-3xl font-bold text-healing-green-600 mb-2">98%</div>
-                  <div className="text-sm text-warm-gray-600">Patient Satisfaction</div>
+                  <div className="text-3xl font-bold text-healing-green-600 mb-2">High</div>
+                  <div className="text-sm text-warm-gray-600">patient satisfaction</div>
                 </div>
               </div>
               <div className="space-y-6 pt-8">
                 <div className="bg-pure-white p-6 rounded-xl shadow-md text-center">
-                  <div className="text-3xl font-bold text-medical-blue-600 mb-2">15</div>
-                  <div className="text-sm text-warm-gray-600">Specialist Doctors</div>
+                  <div className="text-3xl font-bold text-medical-blue-600 mb-2">Team of</div>
+                  <div className="text-sm text-warm-gray-600">fellowship-trained specialists</div>
                 </div>
                 <div className="bg-pure-white p-6 rounded-xl shadow-md text-center">
                   <div className="text-3xl font-bold text-healing-green-600 mb-2">9</div>
@@ -304,7 +314,7 @@ const HomePage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center space-y-4 mb-16">
             <h2 className="text-3xl lg:text-4xl font-serif font-bold text-trust-navy-900">
-              Convenient Locations Throughout Central Florida
+              Convenient Locations Throughout Florida
             </h2>
             <p className="text-lg text-warm-gray-600 max-w-3xl mx-auto">
               Find expert orthopedic care close to home with our network of modern facilities.
@@ -312,48 +322,50 @@ const HomePage = () => {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Miami Beach",
-                address: "1234 Ocean Drive, Miami Beach, FL 33139",
-                phone: "(561) 223-9959",
-                hours: "Mon-Fri: 8AM-6PM",
-              },
-              {
-                name: "Fort Lauderdale",
-                address: "5678 Las Olas Blvd, Fort Lauderdale, FL 33301",
-                phone: "(555) 234-5678",
-                hours: "Mon-Fri: 7AM-7PM",
-              },
-              {
-                name: "West Palm Beach",
-                address: "9012 Clematis Street, West Palm Beach, FL 33401",
-                phone: "(555) 345-6789",
-                hours: "Mon-Fri: 8AM-5PM",
-              },
-            ].map((location, index) => (
-              <OrthoCard key={index} className="hover:shadow-lg transition-shadow">
-                <OrthoCardHeader>
-                  <OrthoCardTitle className="flex items-center gap-2">
-                    <MapPin className="w-5 h-5 text-medical-blue-600" />
-                    {location.name}
-                  </OrthoCardTitle>
-                </OrthoCardHeader>
-                <OrthoCardContent className="space-y-3">
-                  <p className="text-sm text-warm-gray-600">{location.address}</p>
-                  <div className="flex items-center gap-2 text-sm text-warm-gray-600">
-                    <Phone className="w-4 h-4" />
-                    {location.phone}
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-warm-gray-600">
-                    <Clock className="w-4 h-4" />
-                    {location.hours}
-                  </div>
-                  <OrthoButton variant="outline" size="sm" className="w-full mt-4">
-                    Get Directions
-                  </OrthoButton>
-                </OrthoCardContent>
-              </OrthoCard>
+            {locations.map((location, index) => (
+              // {
+              //   name: "Miami Beach",
+              //   address: "1234 Ocean Drive, Miami Beach, FL 33139",
+              //   phone: "(561) 223-9959",
+              //   hours: "Mon-Fri: 8AM-6PM",
+              // },
+              // {
+              //   name: "Fort Lauderdale",
+              //   address: "5678 Las Olas Blvd, Fort Lauderdale, FL 33301",
+              //   phone: "(555) 234-5678",
+              //   hours: "Mon-Fri: 7AM-7PM",
+              // },
+              // {
+              //   name: "West Palm Beach",
+              //   address: "9012 Clematis Street, West Palm Beach, FL 33401",
+              //   phone: "(555) 345-6789",
+              //   hours: "Mon-Fri: 8AM-5PM",
+              // },
+
+              <Link href={`https://mountainspineorthopedics.com/locations`} key={index}>
+                <OrthoCard key={index} className="hover:shadow-lg transition-shadow">
+                  <OrthoCardHeader>
+                    <OrthoCardTitle className="flex items-center gap-2">
+                      {/* <MapPin className="w-5 h-5 text-medical-blue-600" /> */}
+                      {location.name}
+                    </OrthoCardTitle>
+                  </OrthoCardHeader>
+                  <OrthoCardContent className="space-y-3">
+                    <p className="text-sm text-warm-gray-600">{location.address}</p>
+                    <div className="flex items-center gap-2 text-sm text-warm-gray-600">
+                      <Phone className="w-4 h-4" />
+                      {location.phone}
+                    </div>
+                    <div className="flex items-center gap-2 text-sm text-warm-gray-600">
+                      <Clock className="w-4 h-4" />
+                      Monday - Saturday: 8:00 AM - 8:00 PM
+                    </div>
+                    <OrthoButton variant="outline" size="sm" className="w-full mt-4">
+                      Get Directions
+                    </OrthoButton>
+                  </OrthoCardContent>
+                </OrthoCard>
+              </Link>
             ))}
           </div>
         </div>
@@ -374,26 +386,30 @@ const HomePage = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <OrthoButton
-                size="lg"
-                variant="secondary"
-                className="bg-white text-medical-blue-600 hover:bg-warm-gray-50"
-              >
-                <Calendar className="w-5 h-5 mr-2" />
-                Book Your Appointment
-              </OrthoButton>
-              <OrthoButton
-                size="lg"
-                variant="outline"
-                className="hover:text-medical-blue-600"
-              >
-                <Phone className="w-5 h-5 mr-2" />
-                Call (561) 223-9959
-              </OrthoButton>
+              <Link href="https://www.mountainspineorthopedics.com">
+                <OrthoButton
+                  size="lg"
+                  variant="secondary"
+                  className="bg-white text-medical-blue-600 w-full hover:bg-warm-gray-50"
+                >
+                  <Calendar className="w-5 h-5 mr-2" />
+                  Book Your Appointment
+                </OrthoButton>
+              </Link>
+              <Link href="tel:5612239959">
+                <OrthoButton
+                  size="lg"
+                  variant="outline"
+                  className="hover:text-medical-blue-600 w-full"
+                >
+                  <Phone className="w-5 h-5 mr-2" />
+                  Call (561) 223-9959
+                </OrthoButton>
+              </Link>
             </div>
 
             <p className="text-sm text-medical-blue-200">
-              Most insurance plans accepted • Same-day appointments available • Telehealth consultations offered
+              We accept many insurance plans · Same-day appointments often available · Telehealth visits available for eligible cases
             </p>
           </div>
         </div>
