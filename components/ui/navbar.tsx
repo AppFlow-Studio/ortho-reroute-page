@@ -19,6 +19,7 @@ const navItems: NavItem[] = [
   { label: "Doctors", href: "https://mountainspineorthopedics.com/about/meetourdoctors", description: "Meet our specialists" },
   { label: "Locations", href: "http://mountainspineorthopedics.com/locations", description: "Find us near you" },
   { label: "Insurance", href: "https://mountainspineorthopedics.com/insurance-policy", description: "Coverage information" },
+  { label: "Awards", href: "/about/awards", description: "Our doctors' awards and certifications" },
 ]
 
 export const NavBar: React.FC = () => {
