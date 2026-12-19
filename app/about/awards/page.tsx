@@ -45,7 +45,7 @@ const doctors: Doctor[] = [
     slug: "dr-douglas-slaughter",
     name: "Dr. Douglas Slaughter",
     role: "Orthopedic Spine Surgeon",
-    photo: "/DouglasSlaughter.png",
+    photo: "/DouglasSlaughter.webp",
     plaque: { src: "/toporthoslaughter.webp", alt: "Top Orthopedic Spine Surgeon 2023 award from Findatopdoc, Dr. Douglas Slaughter" },
     awards: [{ title: "Top Orthopedic Spine Surgeon", by: "Findatopdoc", date: "2023" }],
     certifications: [{ title: "Orthopaedic Surgery", by: "American Board of Orthopaedic Surgery" }],
@@ -65,7 +65,7 @@ const doctors: Doctor[] = [
     slug: "dr-david-cowin",
     name: "Dr. David Cowin",
     role: "Orthopedic Surgeon",
-    photo: "/David.png",
+    photo: "/DavidCowin.webp",
     certifications: [{ title: "Orthopaedic Surgery", by: "American Board of Orthopaedic Surgery" }],
     training: [{ title: "Residency in orthopaedic surgery", by: "University of Florida" }],
   },
@@ -129,9 +129,9 @@ const schema = {
   })),
 }
 
-function Photo({ d, className }: { d: Doctor; className: string }) {
+function Photo({ d, className, eager = false }: { d: Doctor; className: string; eager?: boolean }) {
   // Plain img, as on this site's other pages (next.config has images.unoptimized).
-  return <img src={d.photo} alt={d.name} className={`h-full w-full object-cover object-top ${className}`} loading="lazy" />
+  return <img src={d.photo} alt={d.name} className={`h-full w-full object-cover object-top ${className}`} loading={eager ? "eager" : "lazy"} />
 }
 
 function Entry({ r, light = false }: { r: Recognition; light?: boolean }) {
@@ -145,7 +145,7 @@ function Entry({ r, light = false }: { r: Recognition; light?: boolean }) {
 
 export default function AwardsPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen overflow-x-clip bg-white">
       {/* The shared NavBar has no background of its own, so page text would show through it while scrolling. */}
       <div className="sticky top-0 z-50 bg-white">
         <NavBar />
@@ -174,10 +174,10 @@ export default function AwardsPage() {
 
               {key === "awards" && (
                 <ul className="mt-8 space-y-6">
-                  {rows.map((d) => (
+                  {rows.map((d, i) => (
                     <li key={d.slug} className="flex flex-col overflow-hidden rounded-3xl bg-[#0A50EC] text-white sm:flex-row">
                       <div className="h-72 w-full shrink-0 bg-[#DCE8FF] sm:h-auto sm:min-h-[280px] sm:w-[240px]">
-                        <Photo d={d} className="" />
+                        <Photo d={d} className="" eager={i === 0} />
                       </div>
                       <div className="flex flex-1 flex-col gap-8 p-7 md:p-10 lg:flex-row lg:items-center">
                         <div className="min-w-0 flex-1">

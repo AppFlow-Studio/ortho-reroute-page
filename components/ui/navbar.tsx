@@ -11,6 +11,8 @@ interface NavItem {
   label: string
   href: string
   description?: string
+  /** Shown in the desktop row only from xl up: the row has no room for it below that. */
+  wideOnly?: boolean
 }
 
 const navItems: NavItem[] = [
@@ -19,7 +21,7 @@ const navItems: NavItem[] = [
   { label: "Doctors", href: "https://mountainspineorthopedics.com/about/meetourdoctors", description: "Meet our specialists" },
   { label: "Locations", href: "http://mountainspineorthopedics.com/locations", description: "Find us near you" },
   { label: "Insurance", href: "https://mountainspineorthopedics.com/insurance-policy", description: "Coverage information" },
-  { label: "Awards", href: "/about/awards", description: "Our doctors' awards and certifications" },
+  { label: "Awards", href: "/about/awards", description: "Our doctors' awards and certifications", wideOnly: true },
 ]
 
 export const NavBar: React.FC = () => {
@@ -41,7 +43,7 @@ export const NavBar: React.FC = () => {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-warm-gray-700 hover:text-medical-blue-600 px-3 py-2 text-sm font-medium transition-colors duration-200 ease-gentle"
+                className={`${item.wideOnly ? "hidden xl:inline " : ""}text-warm-gray-700 hover:text-medical-blue-600 px-3 py-2 text-sm font-medium transition-colors duration-200 ease-gentle`}
               >
                 {item.label}
               </Link>
