@@ -55,7 +55,7 @@ const doctors: Doctor[] = [
     slug: "dr-johnson-ho",
     name: "Dr. Johnson Ho",
     role: "Orthopedic Physician",
-    photo: "https://www.orthopedicandlaserspinesurgery.com/wp-content/uploads/Johnson-Ho.jpg",
+    photo: "/JohnsonHo.webp",
     awards: [
       { title: "Resident Physician of the Year", by: "Kings County" },
       { title: "Barry M. Goldwater Scholarship", by: "Barry Goldwater Scholarship and Excellence in Education Foundation" },
@@ -73,7 +73,7 @@ const doctors: Doctor[] = [
     slug: "dr-dean-sorrento",
     name: "Dr. Dean Sorrento",
     role: "Foot & Ankle Podiatric Surgeon",
-    photo: "https://www.orthopedicandlaserspinesurgery.com/wp-content/uploads/dr-dean-sorrento-bio.png.webp",
+    photo: "/DeanSorrento.webp",
     certifications: [{ title: "Foot and Ankle Surgery", by: "American Board of Foot and Ankle Surgery" }],
   },
   {
@@ -87,14 +87,14 @@ const doctors: Doctor[] = [
     slug: "dr-steven-schiebert",
     name: "Dr. Steven Schiebert",
     role: "Orthopedic Spine Surgeon",
-    photo: "https://www.orthopedicandlaserspinesurgery.com/wp-content/uploads/Steven-Schiebert.webp",
+    photo: "/StevenSchiebert.webp",
     training: [{ title: "Fellowship in spine surgery", by: "Brown University", date: "2012 to 2013" }],
   },
   {
     slug: "dr-howard-sharf",
     name: "Dr. Howard Sharf",
     role: "Orthopedic Spine Surgeon",
-    photo: "https://www.orthopedicandlaserspinesurgery.com/wp-content/uploads/howard-sharf.webp",
+    photo: "/HowardSharf.webp",
     training: [{ title: "Published surgical research", by: "American Journal of Surgery", date: "1984" }],
   },
 ]
@@ -110,7 +110,7 @@ const sections: { key: Key; heading: string; intro: string; Icon: typeof Award }
 const given = (r: Recognition) => `${r.by}${r.date ? `, ${r.date}` : ""}`
 const profile = (d: Doctor) => `${MAIN}/about/meetourdoctors/${d.slug}`
 
-/** Structured data: each doctor as a Physician of the practice, with the honors and boards named on this page. */
+/** Structured data: each doctor as a Person employed by the practice, with the honors and boards named on this page. */
 const schema = {
   "@context": "https://schema.org",
   "@type": "MedicalOrganization",
@@ -118,8 +118,9 @@ const schema = {
   url: MAIN,
   sameAs: ["https://mountainspineortho.com"],
   employee: doctors.map((d) => ({
-    "@type": "Physician",
+    "@type": "Person",
     name: d.name,
+    jobTitle: d.role,
     url: profile(d),
     ...(d.awards?.length ? { award: d.awards.map((a) => `${a.title} (${given(a)})`) } : {}),
     ...(d.certifications?.length
@@ -155,7 +156,7 @@ export default function AwardsPage() {
           Awards, board certifications and training of our doctors
         </h1>
         <p className="mt-6 text-lg text-[#424959] max-w-3xl">
-          Before you choose a surgeon, it helps to know who has vouched for them. Here is each recognition our doctors hold,
+          Before you choose a surgeon, it helps to know who has vouched for them. This page lists recognitions our doctors hold,
           the organization behind it and the year where one applies. Mountain Spine &amp; Orthopedics treats spine and joint
           conditions at offices in Florida, New Jersey, New York, Pennsylvania and Georgia.
         </p>
