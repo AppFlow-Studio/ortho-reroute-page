@@ -145,7 +145,10 @@ function Entry({ r, light = false }: { r: Recognition; light?: boolean }) {
 export default function AwardsPage() {
   return (
     <div className="min-h-screen bg-white">
-      <NavBar />
+      {/* The shared NavBar has no background of its own, so page text would show through it while scrolling. */}
+      <div className="sticky top-0 z-50 bg-white">
+        <NavBar />
+      </div>
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20">
         <p className="text-sm font-medium text-[#0A50EC]">Mountain Spine &amp; Orthopedics</p>
         <h1 className="mt-2 text-4xl lg:text-5xl font-bold text-[#252932] text-balance">
