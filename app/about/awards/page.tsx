@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { ClickToLoadMap, ClickToPlayVideo } from "@/components/ClickToLoadEmbed"
 import { NavBar } from "@/components/ui/navbar"
 import { Award, GraduationCap, ShieldCheck, Phone, Calendar } from "lucide-react"
 
@@ -109,6 +110,37 @@ const sections: { key: Key; heading: string; intro: string; Icon: typeof Award }
 
 const given = (r: Recognition) => `${r.by}${r.date ? `, ${r.date}` : ""}`
 const profile = (d: Doctor) => `${MAIN}/about/meetourdoctors/${d.slug}`
+
+/** From the practice's own channel, youtube.com/@MountainSpineOrthopedics. The poster is its thumbnail. */
+const video = {
+  id: "8iqJ7OcKLqY",
+  title: "Why Does My Back Hurt? Common Causes and Symptoms",
+  description: "What commonly causes back pain, which symptoms to watch for, and when to see a spine specialist.",
+  poster: "/why-does-my-back-hurt-video.jpg",
+}
+
+const videoSchema = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: video.title,
+  description: video.description,
+  thumbnailUrl: `https://mountainspineortho.com${video.poster}`,
+  uploadDate: "2025-12-30",
+  duration: "PT3M2S",
+  url: `https://www.youtube.com/watch?v=${video.id}`,
+  embedUrl: `https://www.youtube.com/embed/${video.id}`,
+  publisher: { "@type": "MedicalOrganization", name: "Mountain Spine & Orthopedics", url: MAIN },
+}
+
+/** The office the main site's awards page shows (its clinicsForMap entry hollywood-fl, read 2026-12-19). */
+const office = {
+  name: "Mountain Spine & Orthopedics Hollywood, FL",
+  address: "3500 Tyler St, Hollywood, FL 33021",
+  directions: "https://maps.app.goo.gl/sEddhMjGYvcWCUVe9",
+  page: `${MAIN}/locations/florida/hollywood-orthopedics`,
+  embedSrc:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3585.6782637587435!2d-80.18148222454842!3d26.011354777195972!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9ab9e1d398c07%3A0xbd8cdbc95bd7808a!2sMountain%20Spine%20%26%20Orthopedics!5e0!3m2!1sen!2sus!4v1761847098545!5m2!1sen!2sus",
+}
 
 /** Structured data: each doctor as a Person employed by the practice, with the honors and boards named on this page. */
 const schema = {
@@ -241,6 +273,32 @@ export default function AwardsPage() {
           )
         })}
 
+        <section className="mt-16" aria-labelledby="video">
+          <h2 id="video" className="text-2xl md:text-3xl font-semibold text-[#252932]">Why does my back hurt?</h2>
+          <p className="mt-2 text-[#424959]">Three minutes from Mountain Spine &amp; Orthopedics. {video.description}</p>
+          <div className="mt-6 max-w-[800px]">
+            <ClickToPlayVideo videoId={video.id} title={video.title} poster={video.poster} />
+          </div>
+        </section>
+
+        <section className="mt-16" aria-labelledby="office">
+          <h2 id="office" className="text-2xl md:text-3xl font-semibold text-[#252932]">Our Hollywood, Florida office</h2>
+          <p className="mt-2 text-[#424959]">One of our offices across five states.</p>
+          <div className="mt-6 grid gap-6 rounded-2xl border border-[#DCDEE1] p-6 md:grid-cols-[1fr_1.5fr]">
+            <div>
+              <h3 className="text-lg font-semibold text-[#252932]">{office.name}</h3>
+              <address className="mt-2 not-italic text-[#424959]">{office.address}</address>
+              <div className="mt-4 flex flex-col items-start font-medium text-[#0A50EC]">
+                <a href="tel:+15612239959" className="inline-flex min-h-11 items-center text-lg font-semibold hover:underline">(561) 223-9959</a>
+                <a href={office.directions} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:underline">Get directions</a>
+                <a href={office.page} className="inline-flex min-h-11 items-center hover:underline">About the Hollywood office</a>
+                <a href={`${MAIN}/locations`} className="inline-flex min-h-11 items-center hover:underline">See all offices</a>
+              </div>
+            </div>
+            <ClickToLoadMap src={office.embedSrc} name={office.name} />
+          </div>
+        </section>
+
         <p className="mt-12 text-sm text-[#424959]">
           The same list is kept on our main website, with each doctor&apos;s full profile:{" "}
           <a href={`${MAIN}/about/awards`} className="text-[#0A50EC] hover:underline">mountainspineorthopedics.com/about/awards</a>.
@@ -259,7 +317,7 @@ export default function AwardsPage() {
           </div>
         </section>
       </main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([schema, videoSchema]) }} />
     </div>
   )
 }
